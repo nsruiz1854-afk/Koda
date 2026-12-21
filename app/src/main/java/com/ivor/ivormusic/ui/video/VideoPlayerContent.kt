@@ -546,7 +546,9 @@ fun VideoPlayerContent(
             // holds it there rather than rotating into a letterboxed strip.
             // Everything else gets sensor landscape, both directions, like
             // YouTube.
-            activity?.requestedOrientation = if (fullscreenIsPortrait) {
+            activity?.requestedOrientation = if (fullscreenIsPortrait &&
+                activity?.let { com.ivor.ivormusic.ui.tv.TvMode.isTelevision(it) } != true
+            ) {
                 ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             } else {
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
