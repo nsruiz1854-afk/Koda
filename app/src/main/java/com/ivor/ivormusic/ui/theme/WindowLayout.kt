@@ -133,7 +133,8 @@ object AppOrientation {
     private const val LARGE_SCREEN_SMALLEST_WIDTH_DP = 600
 
     fun isLargeScreen(context: Context): Boolean =
-        context.resources.configuration.smallestScreenWidthDp >= LARGE_SCREEN_SMALLEST_WIDTH_DP
+        com.ivor.ivormusic.ui.tv.TvMode.isTelevision(context) ||
+            context.resources.configuration.smallestScreenWidthDp >= LARGE_SCREEN_SMALLEST_WIDTH_DP
 
     fun policy(context: Context): Int =
         if (isLargeScreen(context) || ThemePreferences.isRotateWithDevice(context)) {

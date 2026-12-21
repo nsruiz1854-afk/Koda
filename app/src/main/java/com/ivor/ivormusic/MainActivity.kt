@@ -170,7 +170,8 @@ class MainActivity : ComponentActivity() {
         // shortcut or a shared link, which say where they want to land.
         if (savedInstanceState == null &&
             intent?.action == android.content.Intent.ACTION_MAIN &&
-            intent?.hasCategory(android.content.Intent.CATEGORY_LAUNCHER) == true &&
+            (intent?.hasCategory(android.content.Intent.CATEGORY_LAUNCHER) == true ||
+                intent?.hasCategory(android.content.Intent.CATEGORY_LEANBACK_LAUNCHER) == true) &&
             intent?.data == null
         ) {
             com.ivor.ivormusic.data.ThemePreferences(applicationContext).applyStartMode()
@@ -366,7 +367,11 @@ class MainActivity : ComponentActivity() {
                 // upright the cutout is under the status bar, which pages
                 // must stay clear of whatever this says.
                 val drawBesideCutout by themeViewModel.drawBesideCutout.collectAsState()
+                val isTv = com.ivor.ivormusic.ui.tv.TvMode.isTelevision(androidx.compose.ui.platform.LocalContext.current)
+                val baseIndication = androidx.compose.foundation.LocalIndication.current
                 androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.foundation.LocalIndication provides
+                        (if (isTv) com.ivor.ivormusic.ui.tv.TvFocusIndication else baseIndication),
                     com.ivor.ivormusic.ui.video.LocalVideoListLayout provides videoListLayout,
                     androidx.compose.ui.platform.LocalUriHandler provides inAppUriHandler,
                     com.ivor.ivormusic.ui.theme.LocalDrawBesideCutout provides drawBesideCutout,

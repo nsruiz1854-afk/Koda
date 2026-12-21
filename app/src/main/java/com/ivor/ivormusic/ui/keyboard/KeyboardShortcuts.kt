@@ -65,6 +65,12 @@ sealed interface Shortcut {
  */
 fun appShortcutFor(press: KeyPress): Shortcut? = when {
     press.plain && press.keyCode == KeyEvent.KEYCODE_SPACE -> Shortcut.PlayPause
+    // TV remote transport keys.
+    press.plain && press.keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> Shortcut.PlayPause
+    press.plain && press.keyCode == KeyEvent.KEYCODE_MEDIA_NEXT -> Shortcut.Next
+    press.plain && press.keyCode == KeyEvent.KEYCODE_MEDIA_PREVIOUS -> Shortcut.Previous
+    press.plain && press.keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> Shortcut.Seek(APP_SEEK_MS)
+    press.plain && press.keyCode == KeyEvent.KEYCODE_MEDIA_REWIND -> Shortcut.Seek(-APP_SEEK_MS)
     press.ctrlOnly -> when (press.keyCode) {
         KeyEvent.KEYCODE_DPAD_RIGHT -> Shortcut.Next
         KeyEvent.KEYCODE_DPAD_LEFT -> Shortcut.Previous
